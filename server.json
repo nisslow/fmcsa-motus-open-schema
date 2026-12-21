@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.nisslow/fmcsa-motus-carrier-guard",
+  "description": "Real-time FMCSA MOTUS carrier vetting: BMC-35 shield, BIPD limits, 30-day alerts, Zero-PII.",
+  "repository": {
+    "url": "https://github.com/nisslow/fmcsa-motus-open-schema",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://lavlev-labs--motus-carrier-guard.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token formatted as: Bearer <APIFY_API_TOKEN>",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

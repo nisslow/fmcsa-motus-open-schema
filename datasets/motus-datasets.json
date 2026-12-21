@@ -1,0 +1,137 @@
+{
+  "source": "U.S. Department of Transportation / FMCSA Open Data (data.transportation.gov)",
+  "license": "Public Domain (17 U.S.C. § 105)",
+  "base_url": "https://data.transportation.gov/resource",
+  "datasets": [
+    {
+      "key": "CENSUS_ALL",
+      "id": "az4n-8mr2",
+      "name": "Company Census File",
+      "endpoint": "https://data.transportation.gov/resource/az4n-8mr2.json",
+      "category": "census",
+      "cadence": "full",
+      "join_keys": ["dot_number"],
+      "notes": "Fleet counts, single-letter safety_rating (U/C/S), hm_ind, prior_revoke_flag, physical address."
+    },
+    {
+      "key": "CARRIER_ALL",
+      "id": "inys-ebih",
+      "name": "Motus Carrier (All)",
+      "endpoint": "https://data.transportation.gov/resource/inys-ebih.json",
+      "category": "authority",
+      "cadence": "full",
+      "join_keys": ["usdot_number", "docket_number", "op_auth_type"],
+      "notes": "Operating authorities (Motor Carrier, Broker, Freight Forwarder), min_cov_amount, bond/cargo requirements, mail flags."
+    },
+    {
+      "key": "CARRIER_DIFF",
+      "id": "nakq-58th",
+      "name": "Motus Carrier (Daily Diff)",
+      "endpoint": "https://data.transportation.gov/resource/nakq-58th.json",
+      "category": "authority",
+      "cadence": "daily_diff",
+      "join_keys": ["usdot_number", "docket_number", "op_auth_type"],
+      "notes": "Same-day operating authority status and requirement updates; compare HTTP Last-Modified against CARRIER_ALL."
+    },
+    {
+      "key": "INSUR_ALL",
+      "id": "c5y8-a4uz",
+      "name": "Motus Insur (All)",
+      "endpoint": "https://data.transportation.gov/resource/c5y8-a4uz.json",
+      "category": "insurance",
+      "cadence": "full",
+      "join_keys": ["usdot_number", "docket_number", "policy_no"],
+      "notes": "Active BIPD (BMC-91/91X/82), Bond (BMC-84/85), Cargo (BMC-34/83), and BMC-35 Notice of Cancellation rows."
+    },
+    {
+      "key": "INSUR_DIFF",
+      "id": "x96h-evps",
+      "name": "Motus Insur (Daily Diff)",
+      "endpoint": "https://data.transportation.gov/resource/x96h-evps.json",
+      "category": "insurance",
+      "cadence": "daily_diff",
+      "join_keys": ["usdot_number", "docket_number", "policy_no"],
+      "notes": "Same-day insurance filings and replacement policies; compare HTTP Last-Modified against INSUR_ALL."
+    },
+    {
+      "key": "INSHIST_ALL",
+      "id": "3uet-3z4i",
+      "name": "Motus InsHist (All)",
+      "endpoint": "https://data.transportation.gov/resource/3uet-3z4i.json",
+      "category": "insurance_history",
+      "cadence": "full",
+      "join_keys": ["usdot_number", "docket_number", "policy_no", "ins_form_code", "effective_date"],
+      "notes": "Historical insurance filing archive; do not use naively to subtract active renewed policies."
+    },
+    {
+      "key": "INSHIST_DIFF",
+      "id": "xe5s-wca7",
+      "name": "Motus InsHist (Daily Diff)",
+      "endpoint": "https://data.transportation.gov/resource/xe5s-wca7.json",
+      "category": "insurance_history",
+      "cadence": "daily_diff",
+      "join_keys": ["usdot_number", "docket_number", "policy_no", "ins_form_code", "effective_date"],
+      "notes": "Same-day policy cancellations to close the ~2-hour INSUR_ALL refresh lag."
+    },
+    {
+      "key": "REVOKE_ALL",
+      "id": "wb4f-neki",
+      "name": "Motus RevokeSuspend (All)",
+      "endpoint": "https://data.transportation.gov/resource/wb4f-neki.json",
+      "category": "revocation",
+      "cadence": "full",
+      "join_keys": ["usdot_number", "docket_number", "op_auth_type", "order1_serve_date"],
+      "notes": "Involuntary and voluntary operating authority suspension/revocation orders."
+    },
+    {
+      "key": "REVOKE_DIFF",
+      "id": "e67p-xyd5",
+      "name": "Motus RevokeSuspend (Daily Diff)",
+      "endpoint": "https://data.transportation.gov/resource/e67p-xyd5.json",
+      "category": "revocation",
+      "cadence": "daily_diff",
+      "join_keys": ["usdot_number", "docket_number", "op_auth_type", "order1_serve_date"],
+      "notes": "Same-day pending 30-day suspension notices."
+    },
+    {
+      "key": "AUTHHIST_ALL",
+      "id": "yu5v-wbh6",
+      "name": "Motus AuthHist (All)",
+      "endpoint": "https://data.transportation.gov/resource/yu5v-wbh6.json",
+      "category": "authority_history",
+      "cadence": "full",
+      "join_keys": ["usdot_number", "docket_number", "status_change_date"],
+      "notes": "Authority grants, revocations, and reinstatements; redact free-text PII before storing/displaying."
+    },
+    {
+      "key": "AUTHHIST_DIFF",
+      "id": "dm5j-zc6c",
+      "name": "Motus AuthHist (Daily Diff)",
+      "endpoint": "https://data.transportation.gov/resource/dm5j-zc6c.json",
+      "category": "authority_history",
+      "cadence": "daily_diff",
+      "join_keys": ["usdot_number", "docket_number", "status_change_date"],
+      "notes": "Same-day authority status transitions and reinstatements."
+    },
+    {
+      "key": "BOC3_ALL",
+      "id": "6snj-ed7q",
+      "name": "Motus BOC-3 (All)",
+      "endpoint": "https://data.transportation.gov/resource/6snj-ed7q.json",
+      "category": "boc3",
+      "cadence": "full",
+      "join_keys": ["usdot_number", "docket_number"],
+      "notes": "Blanket/process agent designations on file."
+    },
+    {
+      "key": "BOC3_DIFF",
+      "id": "mhr5-hjyc",
+      "name": "Motus BOC-3 (Daily Diff)",
+      "endpoint": "https://data.transportation.gov/resource/mhr5-hjyc.json",
+      "category": "boc3",
+      "cadence": "daily_diff",
+      "join_keys": ["usdot_number", "docket_number"],
+      "notes": "Same-day BOC-3 process agent updates."
+    }
+  ]
+}

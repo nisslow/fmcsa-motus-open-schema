@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "motus-carrier-guard": {
+      "type": "streamable-http",
+      "url": "https://lavlev-labs--motus-carrier-guard.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
