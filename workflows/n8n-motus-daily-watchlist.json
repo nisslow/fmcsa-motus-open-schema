@@ -22,15 +22,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.apify.com/v2/acts/lavlev-labs~motus-carrier-guard/run-sync-get-dataset-items",
-        "sendQuery": true,
-        "queryParameters": {
-          "parameters": [
-            {
-              "name": "token",
-              "value": "={{$env.APIFY_API_TOKEN}}"
-            }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "{\n  \"identifiers\": [\"1355905\", \"1411295\", \"2640993\"],\n  \"includeChameleonGraph\": true\n}",
@@ -74,7 +67,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{$env.SLACK_WEBHOOK_URL}}",
+        "url": "https://hooks.slack.com/services/REPLACE_WITH_YOUR/SLACK/WEBHOOK",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ text: $json.error ? ('⚠️ MOTUS Carrier Guard Error for ' + ($json.query || 'Unknown') + ': ' + $json.error) : ('⚠️ MOTUS Carrier Guard Alert: *' + ($json.legal_name || $json.query || 'Unknown') + '* (USDOT ' + ($json.resolved_usdot || 'N/A') + ') status is *' + ($json.verdict || 'UNKNOWN') + '* (Risk Score: ' + ($json.risk_score ?? 'N/A') + '). Top finding: ' + ($json.risk_factors?.[0]?.title || 'Review required')) }) }}",
