@@ -1,8 +1,8 @@
 # FMCSA MOTUS Open Schema & Compliance Client Examples
 
-Open developer reference for the **13 official U.S. DOT / FMCSA MOTUS & Company Census Socrata datasets** (`data.transportation.gov`), plus ready-to-use Python, Node.js, n8n, and MCP client examples for real-time carrier vetting.
+Open developer reference for the **13 official U.S. DOT / FMCSA MOTUS & Company Census Socrata datasets** (`data.transportation.gov`), plus ready-to-use Python, Node.js, n8n 2.x, and MCP client examples for real-time carrier vetting (BIPD liability insurance, cargo insurance, broker bonds, SAFER-equivalent census/MCS-150 fields, and chameleon or double-brokering risk signals).
 
-> **Hosted API & MCP Server:**
+> **Hosted API & MCP Server (maintained parsing, retries, and `_ALL`/`_DIFF` freshness checks):**
 > - Apify Actor: [lavlev-labs/motus-carrier-guard](https://apify.com/lavlev-labs/motus-carrier-guard) (`from $2.80 / 1,000` carrier checks)
 > - Live Example Task: [FMCSA Carrier Insurance & BMC-35 Checker](https://apify.com/lavlev-labs/motus-carrier-guard/examples/fmcsa-carrier-insurance-bmc-35-checker)
 > - Remote Streamable HTTP MCP endpoint: `https://lavlev-labs--motus-carrier-guard.apify.actor/mcp`
@@ -15,7 +15,7 @@ Machine-readable catalog: [`datasets/motus-datasets.json`](./datasets/motus-data
 
 | Dataset | Socrata ID | Cadence | Primary Purpose |
 | :--- | :--- | :--- | :--- |
-| Company Census File | `az4n-8mr2` | Full | Fleet counts, `safety_rating` (`U`/`C`/`S`), `hm_ind`, `prior_revoke_flag`, physical address |
+| Company Census File | `az4n-8mr2` | Full | SAFER-equivalent fleet counts, `MCS-150` date, `safety_rating` (`U`/`C`/`S`), `hm_ind`, `prior_revoke_flag`, physical address |
 | Motus Carrier (`_ALL`) | `inys-ebih` | Full | Operating authority rows (`MC`/`MX`/`FF`), `min_cov_amount`, `cargo_req`, `bond_req`, mail flags |
 | Motus Carrier (`_DIFF`) | `nakq-58th` | Daily diff | Same-day operating authority changes |
 | Motus Insur (`_ALL`) | `c5y8-a4uz` | Full | Active insurance filings (`BMC-91`/`91X`/`82`/`84`/`85`/`34`/`83`) & `BMC-35` notices |
